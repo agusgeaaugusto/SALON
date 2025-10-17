@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Salón de Belleza Aurora</title>
+  <meta name="description" content="Salón de belleza femenino: cortes, color, peinados, maquillaje, uñas y pestañas. Reservá tu turno por WhatsApp." />
+  <meta name="theme-color" content="#f8e7ef" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#fff9fb; --ink:#3a2c35; --muted:#7b6b73;
+      --brand:#f09ab9; --brand-2:#c9b7ff; --card:#ffffff; --line:#f0dbe6;
+      --radius: 18px; --shadow: 0 12px 30px rgba(240,154,185,.18); --maxw: 1180px;
+    }
+    *{box-sizing:border-box} html,body{height:100%}
+    body{margin:0; font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Arial; color:var(--ink);
+      background:
+        radial-gradient(800px 500px at 10% -10%, rgba(240,154,185,.20), transparent 70%),
+        radial-gradient(900px 600px at 110% 120%, rgba(201,183,255,.18), transparent 65%),
+        var(--bg);}
+    a{color:inherit; text-decoration:none} img{max-width:100%; display:block}
+    .container{width:100%; max-width:var(--maxw); margin-inline:auto; padding:0 20px}
+    .btn{display:inline-flex; align-items:center; gap:.6rem; padding:12px 18px; border-radius:999px; font-weight:600; border:1px solid transparent; cursor:pointer; transition:.25s ease}
+    .btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#fff; box-shadow:var(--shadow)}
+    .btn-primary:hover{transform:translateY(-1px)} .btn-ghost{background:transparent; border-color:var(--line); color:var(--ink)}
+    .chip{display:inline-flex; align-items:center; gap:.4rem; padding:6px 10px; border-radius:999px; font-size:13px; border:1px solid var(--line); background:#fff}
+
+    header.nav{ position:sticky; top:0; z-index:50; backdrop-filter:saturate(1.1) blur(8px); background:rgba(255,249,251,.75); border-bottom:1px solid var(--line)}
+    .nav-wrap{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    .brand{display:flex; align-items:center; gap:.7rem; font-weight:800; letter-spacing:.2px}
+    .logo{width:42px; height:42px; display:grid; place-items:center; border-radius:12px; background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:white; box-shadow:var(--shadow)}
+    .links{display:flex; gap:14px; align-items:center} .links a{padding:8px 12px; border-radius:999px} .links a:hover{background:#fff; border:1px solid var(--line)}
+
+    .hero{padding:80px 0 60px}
+    .hero-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:26px; align-items:center}
+    .hero h1{font-size:clamp(32px,4vw,54px); line-height:1.08; margin:0 0 10px}
+    .hero p{color:var(--muted)} .ribbon{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px}
+    .hero-fig{border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); box-shadow:var(--shadow); aspect-ratio:4/3}
+
+    section{padding:64px 0} .title{font-size:clamp(24px,3vw,34px); margin:0 0 10px} .muted{color:var(--muted)}
+    .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+    .grid-2{display:grid; grid-template-columns:repeat(2,1fr); gap:16px}
+    .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow)} .p{padding:18px}
+    .svc-icon{width:46px; height:46px; display:grid; place-items:center; border-radius:12px; background:linear-gradient(135deg, rgba(240,154,185,.25), rgba(201,183,255,.25)); border:1px solid var(--line); margin-bottom:8px}
+    .price-item{display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px dashed var(--line)}
+    .price-item:last-child{border-bottom:none} .gallery{display:grid; grid-template-columns:repeat(4,1fr); gap:10px} .gallery img{border-radius:14px; border:1px solid var(--line)}
+    .team{display:grid; grid-template-columns:repeat(4,1fr); gap:14px} .person{text-align:center; padding:14px} .person img{aspect-ratio:1/1; object-fit:cover; border-radius:14px; border:1px solid var(--line)}
+    .testi{display:grid; grid-template-columns:repeat(3,1fr); gap:14px} .quote{padding:16px; border-left:4px solid var(--brand); background:#fff; border-radius:12px}
+    details{border:1px solid var(--line); border-radius:12px; padding:12px 14px; background:#fff} details+details{margin-top:10px} summary{cursor:pointer; font-weight:600}
+    form{display:grid; gap:12px} label{font-size:14px; color:var(--muted)} input,select,textarea{width:100%; padding:12px 14px; border-radius:12px; background:#fff; border:1px solid var(--line); color:var(--ink)} .row{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+    footer{border-top:1px solid var(--line); padding:28px 0; color:var(--muted)} .float-wa{position:fixed; right:18px; bottom:18px; z-index:40}
+    @media (max-width: 980px){ .hero-grid, .grid-3, .grid-2, .team, .testi{grid-template-columns:1fr} .gallery{grid-template-columns:repeat(2,1fr)} }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-wrap">
+      <a href="#" class="brand"><span class="logo" aria-hidden="true">💖</span><span>Salón de Belleza Aurora</span></a>
+      <nav class="links">
+        <a href="#servicios">Servicios</a><a href="#precios">Precios</a><a href="#galeria">Galería</a><a href="#equipo">Equipo</a><a href="#turnos">Turnos</a><a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="ribbon"><span class="chip">#CortesFemeninos</span><span class="chip">#ColorPastel</span><span class="chip">#MaquillajePro</span><span class="chip">#Uñas&Spa</span></div>
+        <h1>Tu belleza, a tu estilo ✨</h1>
+        <p class="muted">Cortes, color, peinados, makeup, uñas, pestañas y tratamientos que cuidan tu cabello y tu tiempo.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px"><a class="btn btn-primary" id="ctaReserva" href="#turnos">Reservar turno</a><a class="btn btn-ghost" href="#precios">Ver precios</a></div>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:14px"><div class="chip">4.9★ en reseñas</div><div class="chip">+2000 clientes</div><div class="chip">Atención Lun-Dom</div></div>
+      </div>
+      <div class="hero-fig"><img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1600&auto=format&fit=crop" alt="Coloración pastel y peinado" loading="eager"></div>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <div class="container">
+      <h2 class="title">Servicios</h2>
+      <p class="muted">Todo lo que necesitás para un look impecable, de la cabeza a las manos.</p>
+      <div class="grid-3" style="margin-top:14px">
+        <article class="card"><div class="p"><div class="svc-icon">✂️</div><h3>Cortes & Peinados</h3><p class="muted">Cortes a medida, flequillos, peinados para eventos y novias.</p></div></article>
+        <article class="card"><div class="p"><div class="svc-icon">🎨</div><h3>Color & Mechas</h3><p class="muted">Balayage, babylights y tonos pastel.</p></div></article>
+        <article class="card"><div class="p"><div class="svc-icon">💆‍♀️</div><h3>Tratamientos</h3><p class="muted">Keratina, botox capilar, hidratación profunda y spa capilar.</p></div></article>
+      </div>
+      <div class="grid-3" style="margin-top:14px">
+        <article class="card"><div class="p"><div class="svc-icon">💄</div><h3>Maquillaje</h3><p class="muted">Social, HD para fotos, novias y clases express.</p></div></article>
+        <article class="card"><div class="p"><div class="svc-icon">💅</div><h3>Uñas</h3><p class="muted">Manicure, semipermanente, gel y nail art.</p></div></article>
+        <article class="card"><div class="p"><div class="svc-icon">👁️</div><h3>Pestañas & Cejas</h3><p class="muted">Lifting, extensiones y perfilado.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="precios">
+    <div class="container">
+      <h2 class="title">Precios</h2>
+      <div class="grid-2">
+        <div class="card"><div class="p">
+          <div class="price-item"><span>Corte mujer</span><strong>Gs. 70.000</strong></div>
+          <div class="price-item"><span>Brushing/Peinado</span><strong>Gs. 60.000</strong></div>
+          <div class="price-item"><span>Color raíz</span><strong>Desde Gs. 120.000</strong></div>
+          <div class="price-item"><span>Balayage/Babylights</span><strong>Consultar</strong></div>
+        </div></div>
+        <div class="card"><div class="p">
+          <div class="price-item"><span>Manicure semipermanente</span><strong>Gs. 65.000</strong></div>
+          <div class="price-item"><span>Uñas gel</span><strong>Gs. 120.000</strong></div>
+          <div class="price-item"><span>Maquillaje social</span><strong>Gs. 120.000</strong></div>
+          <div class="price-item"><span>Pestañas clásicas</span><strong>Gs. 150.000</strong></div>
+        </div></div>
+      </div>
+      <p class="muted" style="margin-top:8px">* Los precios varían según diagnóstico, largo y técnica.</p>
+    </div>
+  </section>
+
+  <section id="galeria">
+    <div class="container">
+      <h2 class="title">Galería</h2>
+      <div class="gallery" style="margin-top:12px">
+        <img src="https://images.unsplash.com/photo-1518544801976-3e26fc3a7090?q=80&w=1200&auto=format&fit=crop" alt="Peinado y color" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1559599238-9ad277c7151b?q=80&w=1200&auto=format&fit=crop" alt="Maquillaje natural" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?q=80&w=1200&auto=format&fit=crop" alt="Uñas gel pastel" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1200&auto=format&fit=crop" alt="Balayage" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section id="equipo">
+    <div class="container">
+      <h2 class="title">Equipo</h2>
+      <div class="team">
+        <div class="card person"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&w=1200&auto=format&fit=crop" alt="Estilista 1" loading="lazy"><h4>Camila</h4><p class="muted">Colorista pastel</p></div>
+        <div class="card person"><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=1200&auto=format&fit=crop" alt="Estilista 2" loading="lazy"><h4>Sofía</h4><p class="muted">Peinados & novias</p></div>
+        <div class="card person"><img src="https://images.unsplash.com/photo-1504593811423-6dd665756598?q=80&w=1200&auto=format&fit=crop" alt="Estilista 3" loading="lazy"><h4>Paula</h4><p class="muted">Uñas & spa</p></div>
+        <div class="card person"><img src="https://images.unsplash.com/photo-1521119989659-a83eee488004?q=80&w=1200&auto=format&fit=crop" alt="Estilista 4" loading="lazy"><h4>Lara</h4><p class="muted">Pestañas & cejas</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="title">Reseñas</h2>
+      <div class="testi">
+        <div class="card"><div class="p"><div class="quote">“Me dejaron el balayage soñado y el peinado duró todo el evento.”</div><p class="muted">— Ana R.</p></div></div>
+        <div class="card"><div class="p"><div class="quote">“Las uñas en gel perfectas y delicadas. Atención 10/10.”</div><p class="muted">— Mica V.</p></div></div>
+        <div class="card"><div class="p"><div class="quote">“El maquillaje HD quedó hermoso en fotos. Súper profesionales.”</div><p class="muted">— Pame C.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="title">Preguntas frecuentes</h2>
+      <details><summary>¿Trabajan domingos y feriados?</summary><p class="muted">Sí, con turno previo. Recomendamos reservar con anticipación.</p></details>
+      <details><summary>¿Qué marcas usan?</summary><p class="muted">Usamos líneas profesionales libres de crueldad y aptas para cabellos sensibles.</p></details>
+      <details><summary>¿Seña o anticipo?</summary><p class="muted">Para coloraciones y novias pedimos una seña del 20%.</p></details>
+    </div>
+  </section>
+
+  <section id="turnos">
+    <div class="container">
+      <h2 class="title">Reservá tu turno</h2>
+      <div class="grid-2">
+        <div class="card p">
+          <form id="formTurno" novalidate>
+            <div class="row">
+              <div><label for="nombre">Nombre y apellido</label><input id="nombre" name="nombre" placeholder="Tu nombre" required /></div>
+              <div><label for="tel">WhatsApp</label><input id="tel" name="tel" placeholder="Ej: +595 971 000000" required /></div>
+            </div>
+            <div class="row">
+              <div>
+                <label for="serv">Servicio</label>
+                <select id="serv" name="serv" required>
+                  <option value="">Elegí un servicio…</option>
+                  <option>Corte mujer</option><option>Color raíz</option><option>Balayage/Babylights</option><option>Peinado</option><option>Maquillaje</option><option>Uñas gel</option><option>Pestañas clásicas</option>
+                </select>
+              </div>
+              <div><label for="fecha">Fecha</label><input id="fecha" name="fecha" type="date" required /></div>
+            </div>
+            <div><label for="nota">Nota (opcional)</label><textarea id="nota" name="nota" rows="3" placeholder="Contanos tu idea de look…"></textarea></div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center">
+              <button class="btn btn-primary" type="submit">Solicitar turno</button>
+              <a id="linkWA" class="btn btn-ghost" href="#" target="_blank" rel="noopener">Agendar por WhatsApp</a>
+            </div>
+            <p id="msg" class="muted" style="margin:8px 2px 0"></p>
+          </form>
+        </div>
+        <div class="card p">
+          <h3>Horarios</h3><p class="muted">Lun a Sáb: 08:30–20:00 · Dom: 09:00–13:00</p>
+          <h3 style="margin-top:12px">Dirección</h3><p class="muted">Av. Principal 123, Barrio Centro, Salto del Guairá</p>
+          <div style="margin-top:12px; border-radius:14px; overflow:hidden; border:1px solid var(--line)">
+            <iframe title="Mapa" width="100%" height="240" style="filter:grayscale(1) contrast(1.05) opacity(.95); display:block" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1838.333!2d-54.0!3d-24.0!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0000000000000000%3ASalon!2sSal%C3%B3n%20de%20Belleza!5e0!3m2!1ses-419!2spy!4v1700000000000"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="container">
+      <h2 class="title">Contacto</h2>
+      <div class="grid-3">
+        <div class="card"><div class="p"><strong>WhatsApp</strong><p class="muted">+595 971 000000</p></div></div>
+        <div class="card"><div class="p"><strong>Instagram</strong><p class="muted">@aurora.belleza</p></div></div>
+        <div class="card"><div class="p"><strong>Dirección</strong><p class="muted">Av. Principal 123, Centro</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer><div class="container" style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap">
+    <span>© <span id="y"></span> Salón de Belleza Aurora</span><span class="muted">Hecho con amor, brochas y tijera 💕</span></div></footer>
+
+  <a class="btn btn-primary float-wa" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">Reservar por WhatsApp</a>
+
+  <script>
+    const $ = s => document.querySelector(s); $('#y').textContent = new Date().getFullYear();
+    const WHATSAPP_NUM = '595971000000'; // tu número sin "+" ni espacios
+    function waLink(msg='Hola, quiero reservar un turno en Aurora'){ return `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(msg)}`; }
+    (function(){ const d = new Date(); if(d.getHours() >= 19) d.setDate(d.getDate()+1); const iso = d.toISOString().slice(0,10); const f = $('#fecha'); if(f) f.value = iso; })();
+    $('#waFloat').href = waLink();
+    $('#formTurno').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const nombre = $('#nombre').value.trim(), tel = $('#tel').value.trim(), serv = $('#serv').value.trim(), fecha = $('#fecha').value;
+      if(!nombre || !tel || !serv || !fecha){ $('#msg').textContent='Completá todos los campos.'; $('#msg').style.color='#a16207'; return; }
+      const texto = `Hola, soy ${nombre}. Quisiera reservar: ${serv} para el ${fecha}. Mi contacto: ${tel}`;
+      $('#msg').textContent = '¡Listo! Confirmá por WhatsApp o aguardá nuestro mensaje.'; $('#msg').style.color='#0f766e';
+      $('#linkWA').href = waLink(texto); $('#waFloat').href = waLink(texto);
+    });
+    $('#ctaReserva').addEventListener('click', (e)=>{ const id = e.currentTarget.getAttribute('href'); if(id.startsWith('#')){ e.preventDefault(); document.querySelector(id).scrollIntoView({behavior:'smooth'});} });
+  </script>
+</body>
+</html>
